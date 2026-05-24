@@ -1,4 +1,5 @@
 @BASE_URL=http://localhost:3000
+@accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc3OTU5MjU5OCwiZXhwIjoxNzc5NTk2MTk4fQ.ycUTu7NXK6n0QeJINkYdEbbvFZeS0vrfDGZPDXSooFU
 
 ### Welcome GET /
 GET {{BASE_URL}}
@@ -20,3 +21,7 @@ Content-Type: application/json
     "email": "john@gmail.com",
     "password": "123456"
 }
+
+### Me GET /auth/me
+GET {{BASE_URL}}/auth/me
+Authorization: Bearer {{accessToken}}

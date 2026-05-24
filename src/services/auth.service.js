@@ -18,12 +18,17 @@ export async function verifyUser(email, password) {
     where: { email },
   });
 
-  if(!user) return null;
-
-  console.log(password);
+  if (!user) return null;
 
   // ต้องเช็คว่า password ตรงไหม
   const isMatch = await bcrypt.compare(password, user.password);
 
   return isMatch ? user : null;
+}
+
+export async function getMe(id) {
+  const user = await prisma.user.findUnique({
+    where: { id },
+  });
+  return user;
 }

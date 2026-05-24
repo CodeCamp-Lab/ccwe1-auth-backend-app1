@@ -1,0 +1,20 @@
+import createError from "http-errors";
+import { verifyToken } from "../utils/jwt.js";
+
+export function authMiddleWare(req, res, next) {
+  const authHeader = req.headers.authorization;
+  if (!authHeader) {
+    throw createError(401, "Invalid credentails");
+  }
+
+  const token = authHeader.split(" ")[1];
+
+  try {
+    const payload = verifyToken(token);
+    req.userId = payload.userId;
+  } catch {
+    throw createError(403);
+  }
+
+  next();
+}

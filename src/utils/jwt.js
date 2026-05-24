@@ -8,3 +8,11 @@ export function generateToken(userId) {
 
   return token;
 }
+
+export function verifyToken(token) {
+   const payload = jwt.verify(token, process.env.SECERT_KEY, {
+    algorithms: ["HS256"]
+   })
+
+   return payload;
+}
